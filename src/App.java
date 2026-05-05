@@ -1,9 +1,9 @@
-import java.nio.charset.Charset;
-import java.time.LocalDate;
-import java.util.Scanner;
 import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
+import java.nio.charset.Charset;
+import java.time.LocalDate;
+import java.util.Scanner;
 
 public class App {
 
@@ -21,7 +21,14 @@ public class App {
 
     /** Pilha de pedidos */
     static Pilha<Pedido> pilhaPedidos = new Pilha<>();
-        
+
+    /** Fila de pedidos */
+    static Fila<Pedido> filaPedidos = new Fila<>();
+
+    /** Fila de teste 
+    static Fila<Character> teste = new Fila<>();
+    */
+
     static void limparTela() {
         System.out.print("\033[H\033[2J");
         System.out.flush();
@@ -209,15 +216,51 @@ public class App {
      * @param pedido O pedido que deve ser finalizado.
      */
     public static void finalizarPedido(Pedido pedido) {
+    	filaPedidos.enfileirar(pedido);
+        pilhaPedidos.empilhar(pedido);
     	
-    	// TODO
     }
     
     public static void listarProdutosPedidosRecentes() {
-    	
-    	// TODO
+        pilhaPedidos.imprimir();
+
     }
     
+    /** Teste de contagem de ocorrencias 
+    public static void contaNumItens() {
+        teclado = new Scanner(System.in, Charset.forName("UTF-8"));
+        char letra;
+        char esc;
+        int numOcorrencias = 0;
+
+        do{
+        System.out.println("Digite a letra: ");  
+        letra = teclado.next().charAt(0);
+
+        teste.enfileirar(letra);
+
+        }while(letra != '0');
+
+        System.out.println("Escolha o caracter a ser comparado: ");
+        esc = teclado.next().charAt(0);
+
+        numOcorrencias = teste.contaOcorrencia(esc);
+        System.out.println("Quantidades de ocorrencias de: '" + esc + "': " + numOcorrencias + " vezes");
+
+    }
+    */
+
+    /**  Teste de extrair lote com pedidos */
+    public static void extrairPedidos(){
+        Fila<Pedido> filaExtraida = new Fila();
+        
+        System.out.println("Digite o tamanho da extração: ");
+        int tam = teclado.nextInt();
+
+        filaExtraida = filaPedidos.extrairLote(tam);
+        filaExtraida.imprimir();
+    }
+
 	public static void main(String[] args) {
 		
 		teclado = new Scanner(System.in, Charset.forName("UTF-8"));
@@ -238,6 +281,11 @@ public class App {
                 case 4 -> pedido = iniciarPedido();
                 case 5 -> finalizarPedido(pedido);
                 case 6 -> listarProdutosPedidosRecentes();
+                /*teste conta itens 
+                case 7 -> contaNumItens();
+                */
+               /*teste extrair lote com pedidos */
+               case 7 -> extrairPedidos();
             }
             pausa();
         }while(opcao != 0);       

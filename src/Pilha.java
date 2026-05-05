@@ -53,8 +53,30 @@ public class Pilha<E> {
 	 * @throws IllegalArgumentException se a pilha não contém numItens elementos.
 	 */
 	public Pilha<E> subPilha(int numItens) {
-		
-		// TODO
-		return null;
+		Pilha novaPilha = new Pilha();
+
+		for(int i=0; i<numItens; i++){
+			novaPilha.empilhar(desempilhar());
+		}
+
+		return novaPilha;
 	}
+
+	/* Imprimir Pilha */
+	public void imprimir() {
+		Celula<E> aux;
+
+		if(vazia()){
+			System.out.println("A pilha está vazia!");
+		}
+		else{
+			aux = this.topo;
+			
+			while(aux != null){
+				System.out.println(aux.getItem());
+				aux = aux.getProximo();
+			}
+		}
+	}
+	
 }
